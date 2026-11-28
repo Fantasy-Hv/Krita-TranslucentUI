@@ -3,4 +3,4 @@
 cp ../krita_trasnlucentui ~/.local/share/krita/pykrita/
 cp ../krita_translucentui.desktop ~/.local/share/krita/pykrita/
 # 2.复制.colors文件到krita配色文件目录
-cp ../config/Krita-TranslucentUI.colors ~/.local/share/krita/color-scheme
+cp ../config/Krita-TranslucentUI.colors ~/.local/share/krita/color-schemes
