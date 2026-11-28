@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Service
+ServiceTypes=Krita/PythonPlugin
+X-KDE-Library=krita_translucentui
+X-Python-2-Compatible=false
+X-Krita-Manual=Manual.html
+Name=Krita-TranslucentUI
+Name[zh_CN]=Krita-TranslucentUI
+Comment=Apply the Krita-TranslucentUI translucent theme and live Matugen colors.
+Comment[zh_CN]=监听 Matugen 配色并更新 Krita 界面主题。

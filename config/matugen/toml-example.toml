@@ -1,0 +1,4 @@
+# 加到~/.config/matugen/config.toml 里
+[templates.krita_translucentui]
+input_path = '~/.config/matugen/templates/Krita-TranslucentUI.mat' # 写你自己的模板放置路径
+output_path = '~/.local/share/krita/color-schemes/Krita-TranslucentUI.colors'

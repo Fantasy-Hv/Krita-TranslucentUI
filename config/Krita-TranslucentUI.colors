@@ -1,0 +1,307 @@
+# Krita 配色调试说明
+#
+# 怎样让修改生效：
+# 在这里修改数值并保存。
+# 菜单里的“工具 → 脚本 → 重新加载 Krita-TranslucentUI 配色”只重新读取已生成的颜色。
+#
+# 最常用的修改位置（用编辑器搜索下面的分组名称）：
+# [Colors:Window] 的 BackgroundNormal：整个主界面的背景。
+# [Colors:Window] / [Colors:View] / [Colors:Button] 的 ForegroundNormal：界面、列表、按钮文字。
+# [Colors:Selection] 的 BackgroundNormal：已经选中的项目背景。
+# [Krita-TranslucentUI] 的 HoverBackgroundColor：鼠标移上去时的背景。
+# [Krita-TranslucentUI] 的 PopupOpacity / DialogOpacity：菜单、对话框有多透明。
+# 颜色值
+# 带透明度的固定颜色用 #AARRGGBB，例如 #80FFFFFF 是约半透明的白色。
+#
+# 注意：普通文字始终不透明；想让字更清晰，应调明度，不要调 set_alpha。
+# 工具栏按钮平时没有底色和可见边框，只有悬停、按下时才显示反馈。
+# 有些条目只被 Krita 自带的界面使用，并非每个控件都支持.
+
+
+[General]
+# 主题在菜单里显示的名称。请保留 Krita-TranslucentUI，改名会让自动配色停止工作。
+Name=Krita-TranslucentUI
+# 主题的识别名称。请与上面的 Name 保持一致，通常不修改。
+ColorScheme=Krita-TranslucentUI
+# 表格按某一列排序时，是否给这一列加深底色。true 开启，false 关闭；部分表格才支持。
+shadeSortColumn=true
+
+# 界面边缘的整体明暗感。通常不用改。
+[KDE]
+# 部分按钮和边缘的立体感强弱，常用 0～10。
+contrast=2
+
+# 无法点击的控件怎样变灰。普通禁用文字优先调文件末尾的 DisabledTextForegroundRatio。
+[ColorEffects:Disabled]
+# 不可点击控件的染色强度.决定功能是否开启
+ColorAmount=0
+# 给不可点击控件染色时使用的颜色。只有下方 ColorEffect 开启染色时才有作用。
+Color=128,128,128
+
+# 不可点击控件的变色方式：0 不变、1 降低饱和度、2 淡化、3 染色。通常保留 0。
+ColorEffect=0
+# 让不可点击的内容融入背景的程度，0～1；越大越淡。普通文字请优先调 DisabledTextForegroundRatio。
+ContrastAmount=0.3
+# 不可点击内容的淡化方式：0 不处理、1 淡向背景、2 向背景色染色。通常不用改。
+ContrastEffect=1
+# 不可点击控件的亮度处理：0 不变、1 调整亮度、2 变暗、3 变亮。通常保留 0。
+IntensityEffect=0
+# 不可点击控件变亮/变暗的强度。只有 IntensityEffect 不为 0 时才有作用。
+IntensityAmount=0
+
+
+# Krita 窗口没有获得鼠标/键盘焦点时，是否改变颜色。
+[ColorEffects:Inactive]
+# 切换到其他窗口时，是否让 Krita 改用弱化颜色。true 开启，false 关闭；建议先保持 false。
+Enable=false
+# 切换到其他窗口时，是否改变选中行的颜色。false 表示尽量保持原来的选中色。
+ChangeSelectionColor=false
+
+# 主界面：侧栏标题、标签文字、菜单栏文字及整体背景。
+[Colors:Window]
+# 主界面的整层背景。
+BackgroundNormal=#70444B54
+# 少数面板使用的备用背景。大多数地方看上面的 BackgroundNormal；一般与它保持相近。
+BackgroundAlternate=#801D2024
+# 主界面标签、菜单栏文字和部分图标的颜色。
+ForegroundNormal=#f1f2f3
+# 部分标签的次要文字色。
+ForegroundInactive=#c3c5cb
+# 这组界面中需要强调的文字颜色。
+ForegroundActive=#759dce
+# 这组界面的链接文字颜色。
+ForegroundLink=#759dce
+# 这组界面里已经访问过的链接颜色。
+ForegroundVisited=#aa92b6
+# 错误、危险等负面提示的文字颜色。
+ForegroundNegative=#ff6a5d
+# 警告、提醒等提示的文字颜色。
+ForegroundNeutral=#e6c384
+# 成功、完成等正向提示的文字颜色。
+ForegroundPositive=#a3be8c
+# 部分自带控件获得键盘焦点时的边缘颜色。
+DecorationFocus=#759dce
+
+# 内容区域：图层列表、预设列表、树形列表、输入框。
+[Colors:View]
+# 列表、输入框等内容区域的底色。set_alpha 越大，这些区域与主背景的区别越明显。
+BackgroundNormal=#59727E8C
+# 列表隔行变色时，另一种行底色。只有开启隔行变色的列表才会使用。
+BackgroundAlternate=#4D866699
+# 图层名、列表项目、输入框内容等文字色。觉得这些字太灰，就调高 set_lightness。
+ForegroundNormal=#ffffff
+# 输入框里尚未填写内容时的提示文字，以及部分次要文字。调高 set_lightness 会更清楚。
+ForegroundInactive=#e1e2e5
+# 这组界面中需要强调的文字颜色。有些控件才会使用；不控制选中行或鼠标悬停的背景。
+ForegroundActive=#759dce
+# 界面内链接文字的颜色，例如可点击的帮助链接。不是选中行的背景。
+ForegroundLink=#759dce
+# 已经点击过的链接文字颜色。没有区分已访问状态的地方看不出变化。
+ForegroundVisited=#aa92b6
+# 错误、危险等负面提示的文字颜色。
+ForegroundNegative=#ff6a5d
+# 警告、提醒等提示的文字颜色。
+ForegroundNeutral=#e6c384
+# 成功、完成等正向提示的文字颜色。
+ForegroundPositive=#a3be8c
+# 部分自带控件获得键盘焦点时的边缘颜色。
+DecorationFocus=#759dce
+# 部分自带控件在鼠标移上去时的边缘颜色。
+DecorationHover=#8f9bae
+
+# 普通按钮，例如“确定”“取消”。
+[Colors:Button]
+# “确定”“取消”等普通按钮平时的底色。
+BackgroundNormal=#991D2024
+# 少数按钮使用的备用底色。多数按钮只看上面的 BackgroundNormal。
+BackgroundAlternate=#0F1D2024
+# 普通按钮上的文字和部分图标颜色。
+ForegroundNormal=#f1f2f3
+# 这组界面中的次要文字颜色。有些控件不单独使用此项。
+ForegroundInactive=#c3c5cb
+# 这组界面中需要强调的文字颜色。有些控件才会使用；不控制选中行或鼠标悬停的背景。
+ForegroundActive=#6894ca
+# 这组界面的链接文字颜色。
+ForegroundLink=#759dce
+# 这组界面里已经访问过的链接颜色。
+ForegroundVisited=#aa92b6
+# 错误、危险等负面提示的文字颜色。
+ForegroundNegative=#ff6a5d
+# 警告、提醒等提示的文字颜色。
+ForegroundNeutral=#e6c384
+# 成功、完成等正向提示的文字颜色。
+ForegroundPositive=#a3be8c
+# 部分自带控件获得键盘焦点时的边缘颜色。
+DecorationFocus=#759dce
+# 部分自带控件在鼠标移上去时的边缘颜色。
+DecorationHover=#8f9bae
+
+# 已经选中的项目，例如当前图层、列表里选中的一行。
+[Colors:Selection]
+# 已经选中的行/项目的背景。
+BackgroundNormal=#AD6EA0DD
+# 部分列表的另一种选中背景。一般与上面的 BackgroundNormal 一起修改；多数列表只使用上面一项。
+BackgroundAlternate=#4777A1D4
+# 选中行里的文字颜色。
+ForegroundNormal=#f1f2f3
+# 这组界面中的次要文字颜色。
+ForegroundInactive=#c3c5cb
+# 这组界面中需要强调的文字颜色。
+ForegroundActive=#759dce
+# 这组界面的链接文字颜色。
+ForegroundLink=#759dce
+# 这组界面里已经访问过的链接颜色。
+ForegroundVisited=#aa92b6
+# 错误、危险等负面提示的文字颜色。
+ForegroundNegative=#ff6a5d
+# 警告、提醒等提示的文字颜色。
+ForegroundNeutral=#e6c384
+# 成功、完成等正向提示的文字颜色。
+ForegroundPositive=#a3be8c
+# 部分自带控件获得键盘焦点时的边缘颜色。
+DecorationFocus=#739dd0
+# 部分自带控件在鼠标移上去时的边缘颜色。
+DecorationHover=#8f9bae
+
+# 鼠标停留片刻后出现的小提示框。
+[Colors:Tooltip]
+
+BackgroundNormal=#B332353A
+# 少数提示框的备用底色。多数提示框只使用上面的 BackgroundNormal。
+BackgroundAlternate=#272a2f
+# 鼠标悬停后小提示框里的文字色。
+ForegroundNormal=#f1f2f3
+# 这组界面中的次要文字颜色。有些控件不单独使用此项。
+ForegroundInactive=#c3c5cb
+# 这组界面中需要强调的文字颜色。有些控件才会使用；不控制选中行或鼠标悬停的背景。
+ForegroundActive=#759dce
+# 这组界面的链接文字颜色。
+ForegroundLink=#759dce
+# 这组界面里已经访问过的链接颜色。
+ForegroundVisited=#aa92b6
+# 错误、危险等负面提示的文字颜色。
+ForegroundNegative=#ff6a5d
+# 警告、提醒等提示的文字颜色。
+ForegroundNeutral=#e6c384
+# 成功、完成等正向提示的文字颜色。
+ForegroundPositive=#a3be8c
+# 部分自带控件获得键盘焦点时的边缘颜色。
+DecorationFocus=#759dce
+# 部分自带控件在鼠标移上去时的边缘颜色。
+DecorationHover=#8f9bae
+
+# 部分特殊面板使用的补充配色。
+[Colors:Complementary]
+# 设置对话框中标签页标题（如“保存／粘贴／窗口”）未选中时的底色.
+BackgroundNormal=#0A1D2024
+# 设置对话框中当前选中标签页标题的底色；与 BackgroundNormal 分开调透明度以区分选中项。
+BackgroundAlternate=#0F1D2024
+# 设置对话框中标签页标题的文字色。
+ForegroundNormal=#f1f2f3
+# 这组界面中的次要文字颜色。
+ForegroundInactive=#c3c5cb
+# 这组界面中需要强调的文字颜色。
+ForegroundActive=#759dce
+# 这组界面的链接文字颜色。
+ForegroundLink=#759dce
+# 这组界面里已经访问过的链接颜色。
+ForegroundVisited=#aa92b6
+# 错误、危险等负面提示的文字颜色。
+ForegroundNegative=#ff6a5d
+# 警告、提醒等提示的文字颜色。
+ForegroundNeutral=#e6c384
+# 成功、完成等正向提示的文字颜色。。
+ForegroundPositive=#a3be8c
+# 部分自带控件获得键盘焦点时的边缘颜色。
+DecorationFocus=#759dce
+# 部分自带控件在鼠标移上去时的边缘颜色。
+DecorationHover=#8f9bae
+
+# 窗口最外侧的标题栏。
+[WM]
+# 正在使用 Krita 时，最外侧标题栏的背景色。
+activeBackground=#1d2024
+# 正在使用 Krita 时，最外侧标题栏的文字色,可能会被覆盖。
+activeForeground=#f1f2f3
+
+# 按钮、菜单、对话框和透明效果。
+[Krita-TranslucentUI]
+# 图层分组缩进引导线颜色。线宽为 1.25 逻辑像素。
+LayerGroupGuideColor=#A6C3C5CA
+
+# 未选中的隐藏图层（包括父组隐藏的图层）专用背景；直接控制颜色及透明度。
+# 不影响选中行；文字使用 Colors:View 的 ForegroundInactive。
+HiddenLayerBackgroundColor=#591C1F24
+
+# 鼠标移到按钮、菜单项、下拉框、未选中的列表行时显示的底色。
+HoverBackgroundColor=#9982A2C9
+# 下拉框尚未展开时，按钮本体的背景不透明度。0～1，越大越实；颜色取 Colors:Button 的 BackgroundNormal。
+ComboBoxOpacity=0.3
+# 避免侧栏、工具箱和设置对话框的标签页/内容面板重复叠加背景。true 开启展平，面板透出所在窗口底板；一般保持 true。
+FlattenBackgrounds=true
+# 是否使用这里设置的菜单、对话框、按钮及悬停效果。true 开启；false 会一起关闭这些效果。
+ElevatedPopups=true
+# 展开的菜单和对话框使用什么底色。这里只取颜色；透明程度由下面的 PopupOpacity 和 DialogOpacity 决定。
+PopupBackgroundColor=#3b424f
+# 展开菜单的背景不透明度。0～1，越大越容易看清文字、越小越能透出下方内容。文字本身不变透明。
+PopupOpacity=0.7
+# 对话框（如退出时的“是否保存”）背景不透明度。
+DialogOpacity=0.7
+
+# 以下每项可以独立调整。改选中行底色不会自动改按钮边框。
+# 普通按钮按下或保持选中时的底色，也用于工具栏小按钮按下时。
+ButtonActiveBackgroundColor=#2D1D2024
+# 点击“文件”“编辑”等菜单并保持展开时，对应菜单标题的底色。与只把鼠标移上去时的颜色分开。
+MenuBarPressedBackgroundColor=#2D1D2024
+# 点开下拉列表后，上方下拉框按钮本体的底色。不控制下面列表中已选中行的颜色。
+ComboBoxExpandedBackgroundColor=#2E1D2024
+# 不可点击的普通按钮的底色。不可点击的工具栏小按钮仍没有底色。
+ButtonDisabledBackgroundColor=#1B1D2024
+# 不可操作的下拉框本体的底色。
+ComboBoxDisabledBackgroundColor=#0D1D2024
+# 展开菜单外沿细边框的颜色。
+PopupBorderColor=#30BEC0C6
+# 下拉框按钮本体细边框的颜色。set_alpha 越小边框越淡。
+ComboBoxBorderColor=#1CBEC0C6
+# 普通按钮平时的细边框颜色。
+ButtonBorderColor=#28BEC0C6
+# 鼠标移到普通按钮上时的边框色。
+ButtonHoverBorderColor=#827389A5
+# 普通按钮按下或保持选中时的边框色。与按下时的底色分开设置。
+ButtonActiveBorderColor=#B47389A5
+# 用 Tab 等方式选中普通按钮、让它可以接收键盘操作时的边框色。
+ButtonFocusBorderColor=#B47389A5
+# 不可点击的文字保留多少原有亮度。0～1，越大越清楚，越小越接近背景
+DisabledTextForegroundRatio=0.7
+# 部分按钮立体边缘最亮一侧的亮度倍率。100 不变，大于 100 更亮；可填整数 1～1000。多数扁平按钮不明显。
+PaletteLightFactor=150
+# 部分按钮立体边缘较亮一侧的亮度倍率。100 不变，数值越大越亮；可填整数 1～1000。
+PaletteMidlightFactor=120
+# 部分控件中间阴影的深浅倍率。100 不变，数值越大越暗；可填整数 1～1000。
+PaletteMidFactor=120
+# 部分控件较深阴影的深浅倍率。100 不变，数值越大越暗；可填整数 1～1000。
+PaletteDarkFactor=150
+# 部分控件最深阴影的深浅倍率。100 不变，数值越大越暗；可填整数 1～1000。不控制整扇窗口的系统投影。
+PaletteShadowFactor=200
+# 较新版 Krita 使用的通用强调色。选中行背景仍由 Colors:Selection 控制.
+AccentColor=#759dce
+
+# ===== 画布周围的背景 =====
+CanvasBorderColor=120,120,120
+
+# set_alpha 控制工作区覆盖层：0 透出主界面底板，1 完全遮住底板.
+WorkspaceBackgroundColor=#80073C68
+
+# ===== 滚动条：轨道和滑块 =====
+# 只调整下面四种颜色，横向、纵向使用同一组设置
+# 常态包括鼠标悬停、滚轮滚动；“拖动时”指按住滑块拖动，松开恢复常态。
+# set_alpha=0 仍会保留主界面底板；外层工作区的透明程度另由 WorkspaceBackgroundColor 决定。
+# 滑块两侧长条轨道的常态底色。
+ScrollBarTrackColor=#331C1F24
+# 按住滑块拖动时，整条轨道可见部分的底色。
+ScrollBarTrackPressedColor=#401C1F24
+# 可拖动短滑块的常态底色。
+ScrollBarHandleColor=#5CC3C5CA
+# 按住并拖动短滑块时的底色。
+ScrollBarHandlePressedColor=#66C3C5CA
+PopupCornerRadius=8
