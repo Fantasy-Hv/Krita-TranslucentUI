@@ -13,7 +13,7 @@
 # 颜色值
 # 带透明度的固定颜色用 #AARRGGBB，例如 #80FFFFFF 是约半透明的白色。
 #
-# 注意：普通文字始终不透明；想让字更清晰，应调明度，不要调 set_alpha。
+# 注意：普通文字始终不透明；想让字更清晰，应调明度。
 # 工具栏按钮平时没有底色和可见边框，只有悬停、按下时才显示反馈。
 # 有些条目只被 Krita 自带的界面使用，并非每个控件都支持.
 
@@ -289,7 +289,6 @@ AccentColor=#759dce
 # ===== 画布周围的背景 =====
 CanvasBorderColor=120,120,120
 
-# set_alpha 控制工作区覆盖层：0 透出主界面底板，1 完全遮住底板.
 WorkspaceBackgroundColor=#80073C68
 
 # ===== 滚动条：轨道和滑块 =====
@@ -304,4 +303,5 @@ ScrollBarTrackPressedColor=#401C1F24
 ScrollBarHandleColor=#5CC3C5CA
 # 按住并拖动短滑块时的底色。
 ScrollBarHandlePressedColor=#66C3C5CA
+# 弹出窗口圆角半径
 PopupCornerRadius=8
